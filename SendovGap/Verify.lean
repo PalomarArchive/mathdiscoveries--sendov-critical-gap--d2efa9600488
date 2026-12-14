@@ -10,7 +10,7 @@ public import SendovGap
 /-!
 # SendovGap.Verify
 
-Pure-kernel declaration & axiom audit explicitly querying 701 public declarations
+Pure-kernel declaration & axiom audit covering 701 explicitly queried declarations
 across the 15 implementation modules of `SendovGap` (`Defs`, `Basic`, `QuarticCert`,
 `CubicAndQuartic`, `MillerCert`, `MillerRefutation`, `BoundaryAndWindows`, `Supporting`,
 `PackedHorner`, `CompanionAnalytic`, `CompanionCertA`, `CompanionCertB`, `CompanionCertC`,

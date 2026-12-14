@@ -17,8 +17,8 @@ public import Mathlib.Data.EReal.Basic
 Self-contained definitions of `HasUnitDiskRoots`, `SatisfiesSendovGap`,
 `IsValidSendovGapConst`, extremal quantities (`nearestCritDist`, `sendovRadius`,
 `sendovGapConst`), channel and structural-barrier helpers, together with 46 compared
-theorems covering all 10 of 10 main results, all 7 tracked abstract claims (for `[31/100, 1/3]`,
-Lean proves `31/100 ≤ c_4 ≤ 3077500/8630697` while `1/3` is Miller's external expansion), and all 19 of 19 supporting claims (including `C04`–`C06`, `29 of 29` total; zero compute barriers):
+theorems covering all 10 of 10 main results (including numbered `C03`: `31/100 ≤ c_4 ≤ 3077500/8630697`), 6 of 7 abstract claims in full plus `C03` partially formalized at the abstract `[31/100, 1/3]` level (sharper upper endpoint `1/3` is Miller's 2005 external expansion),
+and all 19 of 19 supporting claims (including `C04`–`C06`, `29 of 29` numbered claims total; zero compute barriers):
 - Exact complex cubic constant `c_3 = 1 / 3` (`cubic_sendov_gap_exact`)
 - Computer-free complex quartic SOS bound `c_4 ≥ 1 / 6` and scalar polar sharpness (`quartic_scalar_polar_sharp_one_sixth`)
 - Unconditional complex quartic bound `c_4 ≥ 31 / 100` (`quartic_sendov_gap_31_100`) and Golden-Quartic / secant-majorant lemmas

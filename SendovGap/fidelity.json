@@ -3,7 +3,7 @@
   "slug": "sendov-critical-gap",
   "target": "SendovGap",
   "spec_module": "Challenge",
-  "sources_sha256": "669b4d1c29113d45075196ef9ec042e2190f42fa790dea9773eb5926749a3c69",
+  "sources_sha256": "fcf5807615513f4096255cd584fd4b75ad3747de67980385f78247718e2fc59b",
   "axioms_stdout_sha256": "8115e6e99012fc1ef60e077e1bcedc028adb8ec7a334a5e8e61d7a4669251df0",
   "scope": {
     "paper_claims": 29,
@@ -14,7 +14,7 @@
       10
     ],
     "abstract": [
-      7,
+      6,
       7
     ],
     "supporting": [
@@ -25,7 +25,7 @@
     "compared_theorems": 46,
     "definitions": 26,
     "sanity_tests": 90,
-    "note": "The abstract labels overlap the 29 numbered claims. C28 is the conditional deduction from hBorcea. C24 is unconditional. verify_queried_declarations counts the 701 declarations explicitly queried by #check or #print axioms in SendovGap/Verify.lean. Auto-generated structure projections such as SendovGap.SPoly.den and SendovGap.CutSpec.pCert and the 90 separate theorems in SendovGap/Sanity.lean lie outside that query roster. comparator.json selects 46 theorem targets and 0 definition targets. Local specification checks and SendovGap/Sanity.lean cover the 26 shared specification definitions. Draft 5 R3: the derived corollaries C04 (refute_universal_one_third), C05 (refute_miller_2004_three_tenths) and C06 (unconditional_separation_c30_lt_3_10_lt_31_100_le_c4) moved from main to supporting, giving 10 of 10 main, 7 tracked abstract (C01, C03, C06, C08, C11, C13, C27) and 19 of 19 supporting claims (29 of 29). For the quartic interval [31/100, 1/3], Lean proves 31/100 <= c_4 <= 3077500/8630697 (C03); the sharper upper endpoint 1/3 comes from Miller's 2005 external boundary expansion (external_literature_not_in_mathlib)."
+    "note": "The abstract labels overlap the 29 numbered claims. C28 is the conditional deduction from hBorcea. C24 is unconditional. verify_queried_declarations counts the 701 explicitly queried declarations (#check or #print axioms) in SendovGap/Verify.lean. Auto-generated structure projections such as SendovGap.SPoly.den and SendovGap.CutSpec.pCert and the 90 separate theorems in SendovGap/Sanity.lean lie outside that query roster. comparator.json selects 46 theorem targets and 0 definition targets. Local specification checks and SendovGap/Sanity.lean cover the 26 shared specification definitions. Draft 5 R3: the derived corollaries C04 (refute_universal_one_third), C05 (refute_miller_2004_three_tenths) and C06 (unconditional_separation_c30_lt_3_10_lt_31_100_le_c4) moved from main to supporting. Numbered claims: 10 of 10 main results (including numbered C03, which proves 31/100 <= c_4 <= 3077500/8630697) and 19 of 19 supporting claims, 29 of 29 numbered claims in total across 46 compared theorems. Abstract claims (7 tracked): 6 of 7 (C01, C06, C08, C11, C13, C27) are proved in full in pure-kernel Lean 4; C03 is partially formalized at the abstract [31/100, 1/3] level, because Lean certifies 31/100 <= c_4 <= 3077500/8630697 while the sharper upper endpoint 1/3 comes from Miller's 2005 external boundary expansion (external_literature_not_in_mathlib)."
   },
   "external_hypotheses": [
     {

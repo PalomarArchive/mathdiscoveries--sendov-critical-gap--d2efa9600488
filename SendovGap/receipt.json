@@ -1478,7 +1478,7 @@
   "spec_file": "Challenge.lean",
   "sanity_file": "SendovGap/Sanity.lean",
   "source_files": 18,
-  "sources_sha256": "669b4d1c29113d45075196ef9ec042e2190f42fa790dea9773eb5926749a3c69",
+  "sources_sha256": "fcf5807615513f4096255cd584fd4b75ad3747de67980385f78247718e2fc59b",
   "per_file_sha256": {
     "SendovGap.lean": "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
     "SendovGap/Basic.lean": "abe0201111a2c6e1a3f11800a68ae79c8f41f2bb2060336639edaf218ce0a469",
@@ -1495,12 +1495,12 @@
     "SendovGap/MillerRefutation.lean": "382f39abf182d3be6699e97f3ec73ae0b138bd45ddc70f9e5154f4dfcf270057",
     "SendovGap/PackedHorner.lean": "4faba1c915749e4988d6c514149c6135bedf5653ee47e6257f4766993019f899",
     "SendovGap/QuarticCert.lean": "a645103b65b34da8e9add2eba70d08693bde143e58f5714821e98d13d05b7a93",
-    "SendovGap/Sanity.lean": "95fe8542b2901c292bcd6eae8285f74896324976ee1d303213f85af9214f1825",
+    "SendovGap/Sanity.lean": "a2e642e1abe4834ae2e2ef495ae243a231c66db13d3b4a78551fa4a1249d72d8",
     "SendovGap/Supporting.lean": "905708f6eb7c758311e96083d53a4015bc839bd379c22fec6c49a7bdadf97b3b",
-    "SendovGap/Verify.lean": "1692271e821d05f6f4255cc0b86209536b88796053a41d1101b703f56e8e6576"
+    "SendovGap/Verify.lean": "3cd4faf726a5b08a107d0d6971568b3d314122daf2a15f37659d033663142e1a"
   },
   "inputs_sha256": {
-    "SendovGap/Verify.lean": "1692271e821d05f6f4255cc0b86209536b88796053a41d1101b703f56e8e6576",
+    "SendovGap/Verify.lean": "3cd4faf726a5b08a107d0d6971568b3d314122daf2a15f37659d033663142e1a",
     "SendovGap.lean": "bab8decccebc4827fcdbfd94bc17fdbdaa80c930771081a82aadc7798db95e45",
     "SendovGap/Basic.lean": "abe0201111a2c6e1a3f11800a68ae79c8f41f2bb2060336639edaf218ce0a469",
     "SendovGap/BoundaryAndWindows.lean": "2249eaf499a2d1cebd100f3dc597148fe04c1960e6a84f17785a31e58159f786",

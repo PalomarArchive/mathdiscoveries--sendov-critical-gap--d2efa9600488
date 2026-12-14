@@ -15,7 +15,7 @@ import Mathlib.Tactic
 Kernel-checked sanity suite for `Challenge.lean`:
 1. Affirmative and negative named theorem tests covering every one of the 26
    definitions exposed in `Challenge.lean`.
-2. Exact kernel-bound non-vacuity witnesses (`∃ b₁, …, ∃ bₙ, True`) for every one
+2. Exact kernel-bound hypothesis-satisfiability witnesses (`∃ b₁, …, ∃ bₙ, True`) for every one
    of the 38 compared theorems in `Challenge.lean` that have binders (including
    those whose head definition `IsValidSendovGapConst` unfolds to binders).
 
@@ -297,7 +297,7 @@ theorem borceaCapRoots_aff : borceaCapRoots 3 0 ⟨0, by omega⟩ = 0 := by
 theorem borceaCapRoots_neg : borceaCapRoots 3 1 ⟨0, by omega⟩ ≠ 0 := by
   unfold borceaCapRoots; simp
 
-/-! ## Part 2: Non-Vacuity Witnesses for All 38 Compared Theorems with Binders -/
+/-! ## Part 2: Hypothesis-Satisfiability Witnesses for All 38 Compared Theorems with Binders -/
 
 theorem gauss_lucas_unit_disk_nonvacuous :
     ∃ (p : Polynomial ℂ) (n : ℕ) (a : ℝ) (_ : HasUnitDiskRoots p n a)
