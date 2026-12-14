@@ -1397,9 +1397,11 @@ theorem miller_upper_n30 : ∀ c : ℝ, IsValidSendovGapConst 30 c → c ≤ 760
   norm_num at h; exact h
 
 /-- `n = 12` non-conjugate nonreal `ℚ[i][z]` witness:
-certifies a genuinely nonreal complex degree-12 polynomial (`∃ k, (p.coeff k).im ≠ 0`) with
-all 12 roots in the open unit disk, root `a = 789 / 800`, and every critical point at distance
-`≥ 198969 / 200000` from `a` (yielding `c_12 ≤ 16496 / 43395`). -/
+certifies a genuinely nonreal complex degree-12 polynomial (`∃ k, (p.coeff k).im ≠ 0`) whose
+exported statement guarantees closed-unit-disk roots (`HasUnitDiskRoots p 12 (789 / 800)`),
+root `a = 789 / 800`, and every critical point at distance `≥ 198969 / 200000` from `a`
+(yielding `c_12 ≤ 16496 / 43395`); strict open-unit-disk containment of all 12 roots is
+proved internally by the Schur–Cohn certificate for the constructed polynomial. -/
 theorem miller_nonconj_qi_n12 :
     ∃ p : Polynomial ℂ,
       HasUnitDiskRoots p 12 (789 / 800) ∧

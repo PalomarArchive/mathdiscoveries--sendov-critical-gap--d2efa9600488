@@ -13,26 +13,36 @@ import Mathlib.Tactic
 # SendovGap.BoundaryAndWindows
 
 Pure-kernel Lean 4 formalization of:
-1. **Theorem 1.8 (`twoChannelBdryThreshold`):**
-   - Exact Two-Channel boundary ceiling
+1. **Theorem 1.8 (`thm:twoch` / `C08`, `twoChannelBdryThreshold`) & Proposition `prop:slopes` (`C25`, `xiOrig_lt_xiPol_iff`):**
+   - Theorem 1.8 (`thm:twoch`): exact Two-Channel boundary threshold
      `c_n^{2ch,bdry} = (n - 2)(9 n^2 - 28 n + 27) / (6 n (n^3 - 4 n^2 + 6 n - 5)) < 3 / (2 n)`
-     for all `n ≥ 3` (with `c_3^{2ch,bdry} = 1/3`, `c_4^{2ch,bdry} = 59/228`), and exact
-     feasibility equivalence `xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c`.
-2. **Theorems 1.9–1.10 & Corollary 4.3 (Universal Redundancy of Scalar Gauss–Lucas & All-`n` Cohn `SC2` Limit `1/3`):**
+     for all `n ≥ 3` (with `c_3^{2ch,bdry} = 1/3`, `c_4^{2ch,bdry} = 59/228`).
+   - Proposition `prop:slopes` (`C25`): strict first-order slope ordering equivalence
+     `xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c` for all `n ≥ 3` and `c : ℝ`
+     (the separate one-way constructive feasibility result for the scalar relaxation setting
+     `|Jt| = |μ| = 1`, with `n ≥ 4` and `twoChannelBdryThreshold n < c ≤ 1`, is proved as
+     `SendovGap.two_channel_boundary_feasible` in `SendovGap/Supporting.lean`, `C26 / prop:feasible`).
+2. **Theorems 1.9–1.10 & Corollary 4.3 (Redundancy of Scalar Gauss–Lucas & `n ≥ 4` Cohn `SC2` Limit `1/3`):**
    - Gauss–Lucas lower bound `xt ≥ xtGL a R = (R^2 + a^2 - 1) / (2 a R)`.
-   - Exact algebraic identity `polarQuad a R (xtGL a R) t = 1 - (1 - a^2)(1 - t) - ((1 - a^2)/R)^2 t (1 - t) < 1`,
-     proving that Polar strictly implies `xt > xtGL a R` for EVERY `n ≥ 2`, `a ∈ (0, 1)`, `R > 0`.
-   - Universal all-`n` Cohn `SC2` single-cluster boundary escape: on `p(z) = (z + R - a)^n - R^n`,
+   - Exact algebraic identity `polarQuad a R (xtGL a R) t = 1 - (1 - a^2)(1 - t) - ((1 - a^2)/R)^2 t (1 - t)`
+     (for `a > 0`, `R > 0`), strictly `< 1` for every `a ∈ (0, 1)`, `R > 0`, and `0 ≤ t < 1` (with equality `= 1` at `t = 1`),
+     proving `polar_strictly_implies_gt_xtGL`: for every `m ≥ 1` (`n = m + 1 ≥ 2`), `a ∈ (0, 1)`,
+     `R > 0`, and scalar domain `-1 ≤ xt` with `-1 ≤ xtGL a R`, the Polar integral inequality
+     `1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t) ^ ((m : ℝ) / 2)` strictly implies `xtGL a R < xt`.
+   - `n ≥ 4` Cohn `SC2` single-cluster boundary escape: on `p(z) = (z + R - a)^n - R^n`,
      the `SC2` margin has exact `ε → 0⁺` slope `(3 c - 1) * n` for ALL `n ≥ 4`, `c < 1/2`,
      eliminating the single-cluster obstruction for every `n ≥ 4` and every `c < 1/3`.
-3. **Theorems 1.12–1.13 (All-`n` Centre `[0, 1/n]` & Logarithmic `[0, ⌊log_3(n/2)⌋/(2n)]` Windows):**
-   - Unconditional `SatisfiesSendovGap p a (1 - (1/2) a (1 - a))` for ALL `n ≥ 2` and `a ∈ [0, 1/n]`
+3. **Theorems 1.12–1.13 (Centre `[0, 1/n]` Window for `n ≥ 2` & Logarithmic `[0, ⌊log_3(n/2)⌋/(2n)]` Window for `n ≥ 6`):**
+   - Unconditional `SatisfiesSendovGap p a (1 - (1/2) a (1 - a))` for every `n ≥ 2`, `a ∈ [0, 1/n]`,
+     and polynomial `p` satisfying `HasUnitDiskRoots p n a`
      (exact `n = 2`, pure-kernel Bernstein for `n = 3, 4`, `(4/3)^5 < 24/5` for `n = 5`,
      and `(1 + 5/(3n))^n ≤ 6881/1296 < 35/6` for all `n ≥ 6`).
-   - Logarithmic window `a ∈ [0, k / (2n)]` whenever `n ≥ 6`, `k ≥ 1`, `2 * 3^k ≤ n`
+   - Logarithmic window `a ∈ [0, k / (2n)]` for every polynomial `p` satisfying `HasUnitDiskRoots p n a`
+     whenever `n ≥ 6`, `k ≥ 1`, `2 * 3^k ≤ n`
      (in particular `k = Nat.log 3 (n / 2)`) via Bernoulli's inequality (zero transcendentals).
 4. **Theorem 1.11 (Exact `1/n` Boundary Cap of Borcea 2-Variance for All `n ≥ 3`):**
-   - Explicit unit-circle polynomials `P_{n,a}(z)` with `rootCentroid = 0` and
+   - Explicit closed-unit-disk family `borceaCapPoly n a` (designated interior zero `a ∈ (0, 1)`
+     and remaining `n - 1` zeros on the unit circle `|z| = 1`) with `rootCentroid = 0` and
      `rootTwoVarianceSq = 1 - (1 - a^2) / n`, proving Borcea's 2-variance bound cannot exceed `1/n`
      for any `n ≥ 3`.
 -/
@@ -93,8 +103,10 @@ theorem twoChannelBdryThreshold_lt_three_over_two_n {n : ℕ} (hn : 3 ≤ n) :
   have hpos : 0 < 2 * (n : ℝ) * (10 * t ^ 2 + 31 * t + 12) := by positivity
   linarith
 
-/-- Exact Two-Channel boundary feasibility characterization for all `n ≥ 3`:
-`xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c`. -/
+/-- Strict first-order two-channel boundary slope ordering for all `n ≥ 3`:
+`xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c` (distinct from constructive
+scalar-relaxation feasibility in `two_channel_boundary_feasible`, which applies for
+`n ≥ 4` and `twoChannelBdryThreshold n < c ≤ 1`). -/
 theorem xiOrig_lt_xiPol_iff {n : ℕ} (hn : 3 ≤ n) (c : ℝ) :
     xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c := by
   unfold xiOrig xiPol twoChannelBdryThreshold; norm_num only
@@ -266,9 +278,11 @@ theorem polar_integral_at_xtGL_lt_one {m : ℕ} {a R : ℝ} (hm : 1 ≤ m)
   rw [hsplit]
   linarith
 
-/-- Theorem 1.9 universal dominance: ANY `(a, R, xt)` satisfying the Polar channel
-inequality automatically satisfies `xtGL a R < xt` strictly. Adjoining scalar Gauss–Lucas
-adds zero constraint anywhere on `(0, 1)`. -/
+/-- Theorem 1.9 polar dominance over scalar Gauss–Lucas: for every `m ≥ 1`, `a ∈ (0, 1)`, `R > 0`,
+and scalar parameters satisfying `-1 ≤ xtGL a R` and `-1 ≤ xt`, the Polar channel integral
+inequality `1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t) ^ ((m : ℝ) / 2)` strictly implies
+`xtGL a R < xt`. Thus on the scalar domain `-1 ≤ xt` with `-1 ≤ xtGL a R`, adjoining scalar
+Gauss–Lucas adds no further constraint. -/
 theorem polar_strictly_implies_gt_xtGL {m : ℕ} {a R xt : ℝ} (hm : 1 ≤ m)
     (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R) (hgl : -1 ≤ xtGL a R) (hxt : -1 ≤ xt)
     (hpol : 1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t) ^ ((m : ℝ) / 2)) :
@@ -286,7 +300,7 @@ theorem polar_strictly_implies_gt_xtGL {m : ℕ} {a R xt : ℝ} (hm : 1 ≤ m)
   have hlt := polar_integral_at_xtGL_lt_one hm ha0 ha1 hR hgl
   linarith
 
-/-! ## Theorem 1.10 & Corollary 4.3: Universal All-`n` Cohn `SC2` Single-Cluster Limit `1/3` -/
+/-! ## Theorem 1.10 & Corollary 4.3: `n ≥ 4` Cohn `SC2` Single-Cluster Limit `1/3` (`c < 1/2` slope, `c < 1/3` elimination) -/
 
 /-- If `singleClusterPoly (m + 1) (1 - ε) (1 - c (1 - ε) ε)` has all roots in the closed unit disk,
 then `cohn_SC2_general` forces `0 ≤ sc2SingleClusterMargin (m + 1) c ε`. -/
@@ -634,7 +648,7 @@ theorem sc2_single_cluster_feasible_above_one_third {n : ℕ} (hn : 4 ≤ n) {c 
   have := (lt_div_iff₀ hε.1).mp hdiv
   linarith
 
-/-! ## Theorems 1.12–1.13: All-`n` Centre `[0, 1/n]` & Logarithmic `[0, ⌊log_3(n/2)⌋/(2n)]` Windows -/
+/-! ## Theorems 1.12–1.13: Centre `[0, 1/n]` (`n ≥ 2`) & Logarithmic `[0, ⌊log_3(n/2)⌋/(2n)]` (`n ≥ 6`) Windows -/
 
 /-- Exact quadratic bound `c_2 ≥ 1/2` on the full interval `[0, 1]`. -/
 theorem quadratic_sendov_gap_half : IsValidSendovGapConst 2 (1 / 2) := by
@@ -1279,9 +1293,11 @@ theorem borceaCapRoots_twoVarianceSq {n : ℕ} (hn : 3 ≤ n) {a : ℝ} (ha0 : 0
 
 /-- Theorem 1.11 (Exact `1/n` Cap of Borcea 2-Variance):
 for EVERY `n ≥ 3` and EVERY `c > 1 / n`, there exists `a ∈ (0, 1)` where the explicit
-unit-circle polynomial `borceaCapPoly n a` (`HasUnitDiskRoots`, centroid `0`) satisfies
+closed-unit-disk polynomial `borceaCapPoly n a` (`HasUnitDiskRoots`, interior root `a ∈ (0, 1)`, `n - 1` unit-circle roots, centroid `0`) satisfies
 `1 - c * a * (1 - a) < Real.sqrt (rootTwoVarianceSq (borceaCapRoots n a))`.
-Hence Borcea's 2-variance theorem can never prove `c_n > 1 / n` for any `n ≥ 3`. -/
+Hence the Borcea 2-variance upper bound alone cannot establish `c_n > 1 / n` for any
+`n ≥ 3` (this witness does not rule out arguments that combine the variance bound with
+additional information). -/
 theorem borcea_two_variance_cannot_exceed_inv_n {n : ℕ} (hn : 3 ≤ n) {c : ℝ}
     (hc : 1 / (n : ℝ) < c) :
     ∃ a ∈ Set.Ioo (0 : ℝ) 1,

@@ -18,7 +18,7 @@ Sendov critical-gap bounds (Lemmas 2.2–2.4, Lemma 2.6, and Proposition 4.4):
 - Endpoint theorems at `a = 0` and `a = 1` (Rubinstein 1968), Gauss–Lucas disk bound,
   and the logarithmic-derivative critical-point identity
 - Universal unit-disk defect inequality and Cohn's first Schur–Cohn step `SC2`
-- Lemma 1.1 (`R`-scaled Polar Channel) and Lemma 1.2 (`R`-scaled Origin Channel, all `n ≥ 3`)
+- Lemma 2.2 (`R`-scaled Polar Channel), Lemma 2.3 (`R`-scaled Origin Channel, all `n ≥ 3`), and Lemma 2.4 (exact tangent elimination)
 - 3-line deduction of `c_n ≥ 1 / n` from the explicit Borcea 2-variance hypothesis
 - Pure-kernel rational (`ℚ`) and integer (`ℤ`) Bernstein positivity/non-negativity engines
 -/
@@ -32,7 +32,7 @@ namespace SendovGap
 
 /-! ## Auxiliary Origin-Channel Majorant (core definitions live in `SendovGap.Defs`) -/
 
-/-- Rational tangent majorant `K_R(a, xt)` for `|W_R|` in Lemma 1.2(2). -/
+/-- Rational tangent majorant `K_R(a, xt)` for `|W_R|` in Lemma 2.4. -/
 noncomputable def originK (n : ℕ) (a R xt : ℝ) : ℝ :=
   (originA n a - originB n a R) +
     originA n a * originB n a R * (1 - xt) / (originA n a - originB n a R)
@@ -431,7 +431,7 @@ theorem cohn_SC2_general {m : ℕ} (z : Fin m → ℂ) (hz : ∀ j, ‖z j‖ �
           (fun j _ => norm_nonneg _) (fun j _ => hz j)
     _ = 1 - ‖∏ j : Fin m, z j‖ ^ 2 := by rw [norm_prod, Finset.prod_pow]
 
-/-! ## Lemma 1.1: `R`-Scaled Polar Channel -/
+/-! ## Lemma 2.2: `R`-Scaled Polar Channel -/
 
 theorem polarQuad_ge_sq {a R xt t : ℝ} (hR : 0 < R) (ha0 : 0 ≤ a) (ha1 : a ≤ 1)
     (ht : 0 ≤ t) (hx : -1 ≤ xt) :
@@ -478,7 +478,7 @@ theorem integral_eval_derivative_line (p : Polynomial ℂ) (c₀ c₁ : ℂ) :
     fun_prop
   simpa using intervalIntegral.integral_eq_sub_of_hasDerivAt hderiv (hcont.intervalIntegrable 0 1)
 
-/-- Exact Polar Channel identity (`Lemma 1.1` integral identity before taking norms). -/
+/-- Exact Polar Channel identity (`Lemma 2.2` integral identity before taking norms). -/
 theorem polar_channel_complex_identity {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     {z w : Fin m → ℂ} (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R)
     (hp : p = (X - C (a : ℂ)) * ∏ k : Fin m, (X - C (z k)))
@@ -564,7 +564,7 @@ theorem polar_channel_complex_identity {p : Polynomial ℂ} {m : ℕ} {a R : ℝ
   rw [← h1, ← hftc, ← intervalIntegral.integral_const_mul]
   exact intervalIntegral.integral_congr fun t _ => hscale t
 
-/-- Lemma 1.1 (`R`-Scaled Polar Channel):
+/-- Lemma 2.2 (`R`-Scaled Polar Channel):
 under `‖w j - a‖ ≥ R`, `1 ≤ ∫_0^1 P_R(t, xt)^(m/2) dt`. -/
 theorem polar_channel_P_R {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     {z w : Fin m → ℂ} (hm : 1 ≤ m) (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R)
@@ -691,7 +691,7 @@ theorem polar_channel_P_R {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
         intervalIntegral.integral_mono_on zero_le_one
           (hcont_lhs.intervalIntegrable 0 1) (hcont_rhs.intervalIntegrable 0 1) hpt
 
-/-- Scalar Polar Channel bound (`xt ≤ 1` specialization of Lemma 1.1):
+/-- Scalar Polar Channel bound (`xt ≤ 1` specialization of Lemma 2.2):
 `((m + 1 : ℕ) : ℝ) * R^m * (1 - a^2) ≤ (a * R + (1 - a^2))^(m+1) - (a * R)^(m+1)`. -/
 theorem polar_channel_scalar_bound {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     {z w : Fin m → ℂ} (hm : 1 ≤ m) (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R)
@@ -772,7 +772,7 @@ theorem polar_channel_scalar_bound {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     simp only [s₁]; rw [pow_succ]; field_simp [hR.ne']; ring
   linarith
 
-/-! ## Lemma 1.2: `R`-Scaled Origin Channel (All Degrees `n ≥ 3`) -/
+/-! ## Lemma 2.3–2.4: `R`-Scaled Origin Channel & Tangent Elimination (All Degrees `n ≥ 3`) -/
 
 /-- Maclaurin's inequality `(1/m) ∑_j ∏_{k ≠ j} b_k ≤ ((1/m) ∑_j b_j)^(m-1)` for all `m ≥ 2`
 and `b : Fin m → ℝ` with `b j ≥ 0`, proved via Rolle's theorem (`Polynomial.card_roots_le_derivative`)
@@ -914,7 +914,7 @@ theorem maclaurin_m_sub_one_le {m : ℕ} (hm : 2 ≤ m) (b : Fin m → ℝ) (hb 
     inv_mul_cancel₀ hm1_pos.ne', Real.rpow_one, Real.rpow_natCast] at hrpow
   rwa [← hprod_c]
 
-/-- Exact tangent elimination of `yt` and `|Jt|` in Lemma 1.2(2). -/
+/-- Exact tangent elimination of `yt` and `|Jt|` in Lemma 2.4. -/
 theorem origin_channel_tangent_elim {A B xt yt P cJ : ℝ}
     (hxy : xt ^ 2 + yt ^ 2 ≤ 1) (hP0 : 0 ≤ P) (hP1 : P ≤ 1)
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : 0 < A - B) (_hcJ0 : 0 ≤ cJ) (h2cJ : 2 * cJ ≤ A - B) :
@@ -976,7 +976,7 @@ theorem origin_F_hasDerivAt {m : ℕ} (c : ℂ) (q : Fin m → ℂ) (t : ℝ) :
   refine Finset.sum_congr rfl fun j _ => ?_
   rw [hsplit j]; simp only [smul_eq_mul]; ring
 
-/-- Lemma 1.2(1) (`R`-Scaled Origin Channel, exact inequality for all `m ≥ 2`, `n = m + 1 ≥ 3`):
+/-- Lemma 2.3 (`R`-Scaled Origin Channel, exact inequality for all `m ≥ 2`, `n = m + 1 ≥ 3`):
 under `0 < a < R ≤ 1` and `∀ j, R ≤ ‖w j - a‖`,
 `n * R^m ≤ ‖Jt‖ * ‖WR‖ + (a * n / m) * (1 - ‖Jt‖^2) + n * m * R^m * (a/R)^2 * ∫_0^1 t * Q(t, xt)^((m-1)/2) dt`. -/
 theorem origin_channel_exact {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}

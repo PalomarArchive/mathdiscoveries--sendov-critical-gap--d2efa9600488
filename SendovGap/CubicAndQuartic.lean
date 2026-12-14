@@ -17,13 +17,13 @@ Pure-kernel Lean 4 formalization of:
 1. **Theorem 1.1 (Self-Contained Complex Cubic `c_3 = 1 / 3`):**
    - Unconditional `IsValidSendovGapConst 3 (1 / 3)` via the exact Polar SOS identity
      `36 * R^2 * (1 - J_2) = (1 - a^2) * (1 - a)^2 * ((2a - 3)^2 + 15)` (Bernstein `[24, 18, 16]`).
-   - Rational unit-circle sharpness family `p_a(z) = (z - a)(z^2 - ((a^2 - 3)/2) z + 1)`
+   - Rational closed-unit-disk sharpness family `p_a(z) = (z - a)(z^2 - ((a^2 - 3)/2) z + 1)` (interior root `a`, two unit-circle roots)
      proving `c_3 ≤ 2779/8325` at `a = 999/1000`, `∀ c, IsValidSendovGapConst 3 c → c ≤ 1 / 3`,
      and `sSup { c | IsValidSendovGapConst 3 c } = 1 / 3`.
 2. **Theorem 1.2 (5-Line Computer-Free Complex Quartic SOS `c_4 ≥ 1 / 6`):**
    - Unconditional `IsValidSendovGapConst 4 (1 / 6)` via `P_6(a) ≥ 89 > 0`.
-3. **Lemmas 2.7–2.8 (`Golden-Quartic` Identity & Degree-4 Polar Secant Majorant):**
-   - Exact division-free polynomial Schur–Cohn identity
+3. **Lemmas 2.7–2.8 (`Golden-Quartic` Inequality & Degree-4 Polar Secant Majorant):**
+   - Exact division-free polynomial Schur–Cohn inequality (`quartic_golden_identity`)
      `‖conj Pi_ * E2P + CE1_bar * Jt‖ ≤ ‖Pi_‖^2 - ‖Jt‖^2` and degree-4 Polar secant majorant.
 4. **Theorem 1.3 (Unconditional Complex Quartic `c_4 ≥ 31 / 100`):**
    - Pure-kernel certification across all `12` exact 1D rational intervals (`q4_cert_piece1`..`12`)
@@ -88,7 +88,7 @@ theorem cubic_sendov_gap_one_third : IsValidSendovGapConst 3 (1 / 3) := by
   dsimp only [R] at hsc
   linarith
 
-/-- Explicit rational unit-circle sharpness family for complex cubics (Theorem 1.1):
+/-- Explicit rational closed-unit-disk sharpness family for complex cubics (Theorem 1.1; interior root `a ∈ (0, 1)`, two unit-circle roots):
 `p_a(z) = (z - a) * (z^2 - ((a^2 - 3)/2) z + 1)`. -/
 noncomputable def cubicSharpPoly (a : ℝ) : Polynomial ℂ :=
   (X - C (a : ℂ)) * (X ^ 2 - C ((((a ^ 2 - 3) / 2 : ℝ) : ℂ)) * X + 1)
@@ -323,9 +323,9 @@ theorem quartic_sendov_gap_one_sixth : IsValidSendovGapConst 4 (1 / 6) := by
   dsimp only [R] at hsc
   linarith
 
-/-! ## Lemmas 2.7–2.8: `Golden-Quartic` Identity & Degree-4 Polar Secant Majorant -/
+/-! ## Lemmas 2.7–2.8: `Golden-Quartic` Inequality & Degree-4 Polar Secant Majorant -/
 
-/-- Lemma 2.7 (Exact Division-Free Quartic `Golden-Quartic` Identity). -/
+/-- Lemma 2.7 (Exact Division-Free Quartic `Golden-Quartic` Inequality, `quartic_golden_identity`). -/
 theorem quartic_golden_identity {p : Polynomial ℂ} {a R : ℝ} {z w : Fin 3 → ℂ}
     (hR : 0 < R)
     (hp : p = (X - C (a : ℂ)) * ∏ k : Fin 3, (X - C (z k)))
@@ -2983,9 +2983,14 @@ theorem quartic_sendov_gap_31_100 : IsValidSendovGapConst 4 (31 / 100) := by
   exact quartic_polar_golden_cert_sound (by decide) q4_cert_piece12 ha0' ha1'
     (by norm_num; linarith) (by norm_num; linarith) hp_fac hp'_4 hz_norm hd
 
-/-- Proposition 2.9 (benchmark comparison & Two-Channel defeat witness):
-`(a, xt) = (99999/100000, 999999/1000000)` satisfies BOTH raw `n = 4` Two-Channel inequalities
-simultaneously at `c = 3/10` and `c = 31/100`, while `1/4 < 59/228 < 3/10 < 31/100`. -/
+/-- Benchmark comparison and feasibility witness for the degree-4 scalar two-channel relaxation:
+`(a, xt) = (99999/100000, 999999/1000000)` is feasible for the scalar two-channel relaxation at
+`c = 3/10` and `c = 31/100` (using the scalar polar lower bound `pol_lb` and the scalar origin
+relaxation with `‖Jt‖ = 1` and `‖μ‖ = 1` in place of the polynomial- and critical-point-dependent
+quantities `Jt` and `μ` in `origin_channel_exact`), while `1/4 < 59/228 < 3/10 < 31/100`.
+Because the relaxation sets `|Jt| = |μ| = 1` rather than coupling them to a common polynomial,
+feasibility rules out a proof from those scalar channel inequalities alone rather than exhibiting
+a degree-4 polynomial (note `quartic_sendov_gap_31_100` already proves `c_4 ≥ 31/100`). -/
 theorem quartic_two_channel_defeat_witness :
     (1 / 4 : ℚ) < 59 / 228 ∧ (59 / 228 : ℚ) < 3 / 10 ∧ (3 / 10 : ℚ) < 31 / 100 ∧
     (∀ c ∈ ([3 / 10, 31 / 100] : List ℚ),

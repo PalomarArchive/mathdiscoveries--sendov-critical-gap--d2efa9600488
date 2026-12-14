@@ -17,8 +17,8 @@ public import Mathlib.Data.EReal.Basic
 Self-contained definitions of `HasUnitDiskRoots`, `SatisfiesSendovGap`,
 `IsValidSendovGapConst`, extremal quantities (`nearestCritDist`, `sendovRadius`,
 `sendovGapConst`), channel and structural-barrier helpers, together with 46 compared
-theorems covering all 13 of 13 main results, all 8 of 8 abstract claims, and all 16 of 16
-supporting claims of the companion paper (29 of 29 total claims; zero claims outside Lean):
+theorems covering all 10 of 10 main results, all 7 tracked abstract claims (for `[31/100, 1/3]`,
+Lean proves `31/100 ≤ c_4 ≤ 3077500/8630697` while `1/3` is Miller's external expansion), and all 19 of 19 supporting claims (including `C04`–`C06`, `29 of 29` total; zero compute barriers):
 - Exact complex cubic constant `c_3 = 1 / 3` (`cubic_sendov_gap_exact`)
 - Computer-free complex quartic SOS bound `c_4 ≥ 1 / 6` and scalar polar sharpness (`quartic_scalar_polar_sharp_one_sixth`)
 - Unconditional complex quartic bound `c_4 ≥ 31 / 100` (`quartic_sendov_gap_31_100`) and Golden-Quartic / secant-majorant lemmas
@@ -27,9 +27,9 @@ supporting claims of the companion paper (29 of 29 total claims; zero claims out
 - Unconditional refutation of universal `c_n ≥ 1 / 3` (`refute_universal_one_third`)
 - Unconditional refutation of Miller's (2004) conjecture `c_n ≥ 3 / 10` (`refute_miller_2004_three_tenths`)
 - Two-sided quartic sandwich `31 / 100 ≤ c_4 ≤ 3077500 / 8630697` and separation `c_30 < 3 / 10 < 31 / 100 ≤ c_4`
-- All-degree center windows `[0, 1 / n]`, `[0, ⌊log_3(n / 2)⌋ / (2n)]`, and quarter-window bound `1 - 1 / (3 n)`
-- All-degree structural barriers: polar and origin channels, scalar two-channel boundary threshold `< 3 / (2n)` and constructive feasibility of the scalar two-channel relaxation (`|Jt| = |μ| = 1`), polar dominance over scalar Gauss–Lucas (`xtGL < xt`), universal Cohn `SC2` inequality, single-cluster slope `(3 c - 1) n` and elimination for `c < 1 / 3`, Borcea 2-variance cap `1 / n`, and conditional Borcea 2-variance deduction (`borcea_two_variance_implies_inv_n`)
-- Admissible-constant `EReal` characterization, Gauss–Lucas disk bound, and endpoints `a = 0`, `a = 1`.
+- Center windows `[0, 1 / n]` (`n ≥ 2`), `[0, ⌊log_3(n / 2)⌋ / (2n)]` (`n ≥ 6`), and quarter-window bound `1 - 1 / (3 n)` (`n ≥ 3`)
+- Structural barriers: polar (`m ≥ 1`) and origin (`m ≥ 2`, `0 < a < R ≤ 1`) channels, two-channel threshold `< 3 / (2n)` (`n ≥ 3`), constructive scalar feasibility (`n ≥ 4`, `threshold < c ≤ 1`, `|Jt| = |μ| = 1`), polar dominance over scalar Gauss–Lucas (`m ≥ 1`, `0 < a < 1`, `R > 0`, `-1 ≤ xt`, `-1 ≤ xtGL a R`), universal Cohn `SC2` inequality, single-cluster slope `(3 c - 1) n` (`n ≥ 4`, `c < 1 / 2`) and elimination (`n ≥ 4`, `c < 1 / 3`), Borcea 2-variance cap `1 / n` (`n ≥ 3`), and conditional Borcea 2-variance deduction (`n ≥ 2`, `borcea_two_variance_implies_inv_n`)
+- Admissible-constant `EReal` characterization (`n ≥ 2`), Gauss–Lucas disk bound, and endpoints `a = 0`, `a = 1` (`n ≥ 2`).
 
 Generated and checked by AI systems.
 -/
@@ -373,7 +373,7 @@ theorem borcea_two_variance_cannot_exceed_inv_n {n : ℕ} (hn : 3 ≤ n) {c : �
 
 /-! ## Compared Supporting Propositions & Structural Lemmas -/
 
-/-- Lemma 1.1 (`R`-Scaled Polar Channel):
+/-- Lemma 2.2 (`R`-Scaled Polar Channel):
 under `‖w j - a‖ ≥ R`, `1 ≤ ∫_0^1 P_R(t, xt)^(m/2) dt`. -/
 theorem polar_channel_P_R {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     {z w : Fin m → ℂ} (hm : 1 ≤ m) (ha0 : 0 < a) (ha1 : a < 1) (hR : 0 < R)
@@ -385,7 +385,7 @@ theorem polar_channel_P_R {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
     1 ≤ ∫ t in (0 : ℝ)..1, (polarQuad a R xt t) ^ ((m : ℝ) / 2) := by
   sorry
 
-/-- Lemma 1.2(1) (`R`-Scaled Origin Channel, exact inequality for all `m ≥ 2`, `n = m + 1 ≥ 3`):
+/-- Lemma 2.3 (`R`-Scaled Origin Channel, exact inequality for all `m ≥ 2`, `n = m + 1 ≥ 3`):
 under `0 < a < R ≤ 1` and `∀ j, R ≤ ‖w j - a‖`,
 `n * R^m ≤ ‖Jt‖ * ‖WR‖ + (a * n / m) * (1 - ‖Jt‖^2) + n * m * R^m * (a/R)^2 * ∫_0^1 t * Q(t, xt)^((m-1)/2) dt`. -/
 theorem origin_channel_exact {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
@@ -406,7 +406,7 @@ theorem origin_channel_exact {p : Polynomial ℂ} {m : ℕ} {a R : ℝ}
 
 /-- Exact tangent elimination bound for real parameters `A, B, xt, yt, P, cJ` satisfying
 `xt^2 + yt^2 ≤ 1`, `0 ≤ P ≤ 1`, `0 ≤ A`, `0 ≤ B`, `0 < A - B`, `0 ≤ cJ`, and the separate
-hypothesis `2 * cJ ≤ A - B` (Lemma 1.2(2)). -/
+hypothesis `2 * cJ ≤ A - B` (Lemma 2.4). -/
 theorem origin_channel_tangent_elim {A B xt yt P cJ : ℝ}
     (hxy : xt ^ 2 + yt ^ 2 ≤ 1) (hP0 : 0 ≤ P) (hP1 : P ≤ 1)
     (hA : 0 ≤ A) (hB : 0 ≤ B) (hAB : 0 < A - B) (_hcJ0 : 0 ≤ cJ) (h2cJ : 2 * cJ ≤ A - B) :
@@ -489,8 +489,11 @@ theorem schurCohn_step_open_disk {d : ℕ} {p q : Polynomial ℂ} (hd : 1 ≤ d)
     ∀ z : ℂ, p.eval z = 0 → ‖z‖ < 1 := by
   sorry
 
-/-- Exact Two-Channel boundary feasibility characterization for all `n ≥ 3`:
-`xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c`. -/
+/-- Strict first-order slope ordering equivalence for the Two-Channel boundary analysis (`n ≥ 3`):
+`xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c`. This characterizes strict ordering of the
+two first-order boundary slopes; the separate one-way constructive feasibility result for the scalar
+two-channel relaxation (setting `|Jt| = |μ| = 1`, for `n ≥ 4` and
+`twoChannelBdryThreshold n < c ≤ 1`) is `two_channel_boundary_feasible`. -/
 theorem xiOrig_lt_xiPol_iff {n : ℕ} (hn : 3 ≤ n) (c : ℝ) :
     xiOrig n c < xiPol n c ↔ twoChannelBdryThreshold n < c := by
   sorry

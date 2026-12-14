@@ -10,14 +10,16 @@ public import SendovGap
 /-!
 # SendovGap.Verify
 
-Pure-kernel declaration & axiom audit covering 100% of public declarations
-across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQuartic`,
-`MillerCert`, `MillerRefutation`, `BoundaryAndWindows`, `Supporting`, `PackedHorner`,
-`CompanionAnalytic`, `CompanionCertA`, `CompanionCertB`, `CompanionCertC`,
-`CompanionCertD`, `CompanionTwoChannel`).
+Pure-kernel declaration & axiom audit explicitly querying 701 public declarations
+across the 15 implementation modules of `SendovGap` (`Defs`, `Basic`, `QuarticCert`,
+`CubicAndQuartic`, `MillerCert`, `MillerRefutation`, `BoundaryAndWindows`, `Supporting`,
+`PackedHorner`, `CompanionAnalytic`, `CompanionCertA`, `CompanionCertB`, `CompanionCertC`,
+`CompanionCertD`, `CompanionTwoChannel`). Auto-generated structure projections (such as
+`SendovGap.SPoly.den` and `SendovGap.CutSpec.pCert`) and the separate `SendovGap/Sanity.lean`
+suite lie outside this 701-declaration query roster.
 -/
 
--- === Basic.lean (74 public declarations) ===
+-- === Query Group 1: Basic.lean + Defs.lean (73 explicit axiom queries: 64 Basic + 9 Defs) ===
 #check @SendovGap.HasUnitDiskRoots
 #print axioms SendovGap.HasUnitDiskRoots
 #check @SendovGap.SatisfiesSendovGap
@@ -165,7 +167,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.zPolyEval_of_div1mX_eq
 #print axioms SendovGap.zPolyEval_of_div1mX_eq
 
--- === QuarticCert.lean (84 public declarations) ===
+-- === Query Group 2: QuarticCert.lean (84 explicit axiom queries) ===
 #check @SendovGap.SPoly
 #print axioms SendovGap.SPoly
 #check @SendovGap.SPoly.eval
@@ -335,7 +337,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.q4_cert_piece12
 #print axioms SendovGap.q4_cert_piece12
 
--- === CubicAndQuartic.lean (72 public declarations) ===
+-- === Query Group 3: CubicAndQuartic.lean (72 explicit axiom queries) ===
 #check @SendovGap.cubic_polar_sos_identity
 #print axioms SendovGap.cubic_polar_sos_identity
 #check @SendovGap.cubic_polar_bernstein_coeffs
@@ -481,7 +483,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.quartic_two_channel_defeat_witness
 #print axioms SendovGap.quartic_two_channel_defeat_witness
 
--- === MillerCert.lean (75 public declarations) ===
+-- === Query Group 4: MillerCert.lean (75 explicit axiom queries) ===
 #check @SendovGap.zDerivAux
 #print axioms SendovGap.zDerivAux
 #check @SendovGap.zDeriv
@@ -633,7 +635,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.miller_cert_n12_qi_nonreal
 #print axioms SendovGap.miller_cert_n12_qi_nonreal
 
--- === MillerRefutation.lean (61 public declarations) ===
+-- === Query Group 5: MillerRefutation.lean + Defs.lean (61 explicit axiom queries: 60 MillerRefutation + 1 Defs) ===
 #check @SendovGap.poly_exists_root_of_sphere_bound
 #print axioms SendovGap.poly_exists_root_of_sphere_bound
 #check @SendovGap.polyRev
@@ -757,7 +759,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4
 #print axioms SendovGap.unconditional_separation_c30_lt_3_10_lt_31_100_le_c4
 
--- === BoundaryAndWindows.lean (52 public declarations) ===
+-- === Query Group 6: BoundaryAndWindows.lean + Defs.lean (52 explicit axiom queries: 40 BoundaryAndWindows + 12 Defs) ===
 #check @SendovGap.twoChannelBdryThreshold
 #print axioms SendovGap.twoChannelBdryThreshold
 #check @SendovGap.xiPol
@@ -863,7 +865,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.borcea_two_variance_cannot_exceed_inv_n
 #print axioms SendovGap.borcea_two_variance_cannot_exceed_inv_n
 
--- === Supporting.lean (12 public declarations) ===
+-- === Query Group 7: Supporting.lean + Defs.lean (12 explicit axiom queries: 8 Supporting + 4 Defs) ===
 #check @SendovGap.nearestCritDist
 #print axioms SendovGap.nearestCritDist
 #check @SendovGap.sendovRadius
@@ -889,7 +891,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.isValidSendovGapConst_neg_two_mul
 #print axioms SendovGap.isValidSendovGapConst_neg_two_mul
 
--- === PackedHorner.lean (44 public declarations) ===
+-- === Query Group 8: PackedHorner.lean (44 explicit axiom queries) ===
 #check @SendovGap.listNorm1
 #print axioms SendovGap.listNorm1
 #check @SendovGap.evalDescZAux
@@ -979,7 +981,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.checkBoxesCover_sound
 #print axioms SendovGap.checkBoxesCover_sound
 
--- === CompanionAnalytic.lean (66 public declarations) ===
+-- === Query Group 9: CompanionAnalytic.lean (66 explicit axiom queries) ===
 #check @SendovGap.lcmUpTo
 #print axioms SendovGap.lcmUpTo
 #check @SendovGap.lcmUpTo_pos
@@ -1113,7 +1115,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.isValidSendovGapConst_of_cuts
 #print axioms SendovGap.isValidSendovGapConst_of_cuts
 
--- === CompanionCertA.lean (63 public declarations) ===
+-- === Query Group 10: CompanionCertA.lean (63 explicit axiom queries) ===
 #check @SendovGap.globalBoxes_n4
 #print axioms SendovGap.globalBoxes_n4
 #check @SendovGap.cut_n4_0
@@ -1241,7 +1243,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.companion_valid_n11
 #print axioms SendovGap.companion_valid_n11
 
--- === CompanionCertB.lean (41 public declarations) ===
+-- === Query Group 11: CompanionCertB.lean (41 explicit axiom queries) ===
 #check @SendovGap.globalBoxes_n12
 #print axioms SendovGap.globalBoxes_n12
 #check @SendovGap.cut_n12_0
@@ -1325,7 +1327,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.companion_valid_n15
 #print axioms SendovGap.companion_valid_n15
 
--- === CompanionCertC.lean (35 public declarations) ===
+-- === Query Group 12: CompanionCertC.lean (35 explicit axiom queries) ===
 #check @SendovGap.globalBoxes_n16
 #print axioms SendovGap.globalBoxes_n16
 #check @SendovGap.cut_n16_0
@@ -1397,7 +1399,7 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.companion_valid_n18
 #print axioms SendovGap.companion_valid_n18
 
--- === CompanionCertD.lean (22 public declarations) ===
+-- === Query Group 13: CompanionCertD.lean (22 explicit axiom queries) ===
 #check @SendovGap.globalBoxes_n19
 #print axioms SendovGap.globalBoxes_n19
 #check @SendovGap.cut_n19_0
@@ -1443,6 +1445,6 @@ across every module of `SendovGap` (`Defs`, `Basic`, `QuarticCert`, `CubicAndQua
 #check @SendovGap.companion_valid_n20
 #print axioms SendovGap.companion_valid_n20
 
--- === CompanionTwoChannel.lean (1 public declaration) ===
+-- === Query Group 14: CompanionTwoChannel.lean (1 explicit axiom query) ===
 #check @SendovGap.companion_two_channel_bounds_4_to_20
 #print axioms SendovGap.companion_two_channel_bounds_4_to_20

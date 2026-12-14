@@ -19,8 +19,9 @@ Pure-kernel Lean 4 formalizations closing the remaining written supporting propo
 - `C14` (Lemma 2.1): exact equivalence between `IsValidSendovGapConst n c` and
   `(c : EReal) ≤ sendovGapConst n` via `nearestCritDist` and `sendovRadius`
 - `C22` (Proposition 2.5): sharpness of the degree-4 scalar polar bound `J_3` at `c = 1 / 6`
-- `C26` (Proposition 4.2): all-degree (`n ≥ 4`) constructive boundary feasibility of both
-  the polar and origin channel inequalities above `twoChannelBdryThreshold n`
+- `C26` (Proposition 4.2): all-degree (`n ≥ 4`, `twoChannelBdryThreshold n < c ≤ 1`)
+  constructive boundary feasibility of the scalar two-channel relaxation (`|Jt| = |μ| = 1`,
+  combining the polar integral inequality with the scalar origin relaxation)
 - `C29` (Proposition 4.5): all-degree (`n ≥ 3`) quarter-window bound
   `r_n(a) ≤ 1 - 1 / (3 n) < 1 - 1 / (4 n)` on `a ∈ [0, 1 / (2 n)]`.
 
@@ -408,7 +409,7 @@ theorem quarter_window_third_inv_n {n : ℕ} (hn : 3 ≤ n) {a : ℝ}
       linarith
   exact ⟨hle_rad, lt_of_le_of_lt hle_rad hgap⟩
 
-/-! ## `C26` (Proposition 4.2): All-Degree Two-Channel Boundary Feasibility -/
+/-! ## `C26` (Proposition 4.2): All-Degree Scalar Two-Channel Boundary Feasibility (`twoChannelBdryThreshold n < c ≤ 1`, `|Jt| = |μ| = 1`) -/
 
 private theorem one_add_pow_ge_cubic {u : ℝ} (hu : 0 ≤ u) :
     ∀ n : ℕ,

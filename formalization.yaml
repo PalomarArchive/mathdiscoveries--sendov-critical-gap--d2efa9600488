@@ -3,7 +3,7 @@ version: "v0.4"
 
 project:
   name: "Quantitative Sendov Critical-Gap Bounds: Complex Quartic Lower Bound 31/100, Certified Refutation of the 3/10 Conjecture, and All-Degree Structural Barriers"
-  description: "For n>=2, let c_n be the largest c such that every complex polynomial of degree n with all zeros in the closed unit disk and a zero a in [0,1] has a critical point within 1-c a(1-a) of a. We prove c_3=1/3 and c_4>=31/100, so with Miller's boundary expansion c_4 in [31/100,1/3]; the lower bound combines exact Cohn's second inequality with 384 Bernstein certificates. Two-channel certificates also prove c_n>=1/n for 5<=n<=20 independently of Borcea's variance inequality. Exact polynomials with Gaussian-rational critical points give c_30<=7600/26477<3/10, refuting the universal constant 3/10 conjectured in Miller's 2004 preprint. For n>=3, the two-channel boundary threshold is below 3/(2n) and Borcea's variance bound gives at most 1/n; for n>=4 and c<1/3, Cohn's inequality excludes the single-cluster configuration near a=1; for n>=6, a critical point lies within 1-1/2 a(1-a) of a whenever a<=k/(2n) with integer k>=1 and 3^k<=n/2. Lean 4 checks 13 of 13 main, 8 of 8 abstract, and 16 of 16 supporting (46 compared). No human mathematician has yet refereed the proof. See companion page: https://mathdiscoveries.org/results/sendov-critical-gap"
+  description: "For n>=2, let c_n be the largest c such that every complex polynomial of degree n with all zeros in the closed unit disk and a zero a in [0,1] has a critical point within 1-c a(1-a) of a. We reprove c_3=1/3 (Rahman, Miller) and prove c_4>=31/100, so with Miller's external boundary expansion c_4 in [31/100,1/3] (Lean certifies c_4<=3077500/8630697); the lower bound combines exact Cohn's second inequality with 384 Bernstein certificates. Exact polynomials with Gaussian-rational critical points give c_30<=7600/26477<3/10, refuting the universal constant 3/10 conjectured in Miller's 2004 preprint. For n>=3, the two-channel boundary threshold is below 3/(2n) and Borcea's variance bound gives at most 1/n; for n>=4 and c<1/3, Cohn's inequality excludes the single-cluster configuration near a=1; for n>=6, a critical point lies within 1-1/2 a(1-a) of a whenever a<=k/(2n) with integer k>=1 and 3^k<=n/2. Lean 4 checks 10 of 10 main, 7 tracked abstract claims, and 19 of 19 supporting (46 compared; 29 of 29 claims). No human mathematician has yet refereed the proof. https://mathdiscoveries.org/results/sendov-critical-gap"
   authors:
     - "Tyler B. Hughes"
   license: "Apache-2.0"
@@ -23,7 +23,7 @@ sources:
     location: "https://doi.org/10.5281/zenodo.24793723"
     relationship: formalizes
     author_endorsement: participated
-    note: "The companion paper. It states and proves in writing the 46 compared statements of this package, covering all 29 of 29 numbered claims (13 of 13 main results, 8 of 8 abstract claims, and 16 of 16 supporting statements, with zero claims outside Lean; C28 takes Borcea's 2-variance inequality as an explicit parameter with zero custom axioms). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/sendov-critical-gap."
+    note: "The companion paper. It states and proves in writing the 46 compared statements of this package, covering all 29 of 29 numbered claims (10 of 10 main results, 7 tracked abstract claims — with Miller's 2005 external boundary expansion supplying the sharp upper endpoint 1/3 for c_4 alongside Lean's finite rational upper bound 3077500/8630697 — and 19 of 19 supporting statements including derived corollaries C04-C06, with zero compute barriers outside Lean; C28 takes Borcea's 2-variance inequality as an explicit parameter with zero custom axioms). Generated and checked by AI systems. No human mathematician has yet refereed the proof. Companion page: https://mathdiscoveries.org/results/sendov-critical-gap."
   - title: "On a problem of Ilyeff"
     authors:
       - "Z. Rubinstein"
@@ -66,7 +66,7 @@ sources:
     type: paper
     location: "https://doi.org/10.2140/pjm.1972.41.525"
     relationship: independently-proves
-    note: "Pacific J. Math. 41(2) (1972), 525-528. Theorem 2 gives the exact cubic Sendov radius; cubic_sendov_gap_exact independently proves c_3 = 1/3 via a self-contained polar sum-of-squares identity."
+    note: "Pacific J. Math. 41(2) (1972), 525-528. Theorem 2 gives the exact cubic Sendov radius; cubic_sendov_gap_exact independently proves c_3 = 1/3 by combining the polar sum-of-squares admissibility lower bound c_3 >= 1/3 (cubic_sendov_gap_one_third) with the matching upper bound c_3 <= 1/3 from the explicit extremal family cubicSharpPoly as a -> 1^- (cubic_sendov_gap_le_one_third)."
   - title: "The best possible quadratic refinement of Sendov's conjecture"
     authors:
       - "M. J. Miller"
@@ -176,6 +176,95 @@ sources:
     location: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean"
     relationship: adapts
     note: "Pinned Mathlib4 module (commit 56a005855ea17e0b0958f73ec801ae140b0a1679). SendovGap.gauss_lucas_unit_disk directly applies Polynomial.rootSet_derivative_subset_convexHull_rootSet, specializing it via the fact that the convex hull of roots in the closed unit disk lies in that disk."
+  - title: "Research Problems in Function Theory"
+    authors: ["W. K. Hayman"]
+    type: book
+    location: "Athlone Press, London, 1967"
+    relationship: background
+    note: "Classical problem book recording Sendov's (Ilieff's) conjecture (Problem 4.5); contextual background cited in the companion paper."
+  - title: "Some properties of extremal polynomials for the Ilieff conjecture"
+    authors: ["D. Phelps", "R. S. Rodriguez"]
+    id: "https://doi.org/10.2996/kmj/1138846519"
+    type: paper
+    location: "Kodai Math. Sem. Rep. 24(2) (1972), 172-175 (doi:10.2996/kmj/1138846519)"
+    relationship: background
+    note: "Classical formulation of extremal properties and the Phelps-Rodriguez conjecture; contextual background cited in the companion paper."
+  - title: "On a conjecture of Sendov about the critical points of a polynomial"
+    authors: ["B. D. Bojanov", "Q. I. Rahman", "J. Szynal"]
+    id: "https://doi.org/10.1007/BF01160464"
+    type: paper
+    location: "Math. Z. 190(2) (1985), 281-285 (doi:10.1007/BF01160464)"
+    relationship: background
+    note: "Classical Sendov radius bound for general degree; contextual background cited in the companion paper."
+  - title: "On a Conjecture about the Critical Points of a Polynomial"
+    authors: ["B. D. Bojanov", "Q. I. Rahman", "J. Szynal"]
+    id: "https://doi.org/10.1007/978-3-0348-7376-5_5"
+    type: paper
+    location: "In Delay Equations, Approximation and Application, Birkhäuser, Basel (1985), 83-93 (doi:10.1007/978-3-0348-7376-5_5)"
+    relationship: background
+    note: "Crossref metadata and free Springer preview pp. 83-84 inspected; full chapter pp. 85-93 paywalled and unread. Identified historical source, cited indirectly via Miller (2004, arXiv:math/0312130, p. 1), for the sharp origin radius r_n(0) = n^{-1/(n-1)} remarked in the companion paper; SendovGap does not formalize this sharp origin bound (satisfiesSendovGap_zero proves only d(p, 0) <= 1 directly via gauss_lucas_unit_disk)."
+  - title: "On the Sendov conjecture for polynomials with at most six distinct roots"
+    authors: ["J. Borcea"]
+    id: "https://doi.org/10.1006/jmaa.1996.0198"
+    type: paper
+    location: "J. Math. Anal. Appl. 200(1) (1996), 182-206 (doi:10.1006/jmaa.1996.0198)"
+    relationship: background
+    note: "Resolution of Sendov's conjecture for polynomials with at most six distinct zeros (of arbitrary degree); contextual background cited in the companion paper."
+  - title: "Proof of the Sendov conjecture for polynomials of degree at most eight"
+    authors: ["J. E. Brown", "G. Xiang"]
+    id: "https://doi.org/10.1006/jmaa.1999.6267"
+    type: paper
+    location: "J. Math. Anal. Appl. 232(2) (1999), 272-292 (doi:10.1006/jmaa.1999.6267)"
+    relationship: background
+    note: "Classical low-degree resolution of Sendov's conjecture for degree at most eight; contextual background cited in the companion paper."
+  - title: "Analytic Theory of Polynomials"
+    authors: ["Q. I. Rahman", "G. Schmeisser"]
+    type: book
+    location: "London Math. Soc. Monographs New Series 26, Oxford University Press, Oxford, 2002"
+    relationship: background
+    note: "Standard monograph on the geometry of zeros and critical points of complex polynomials; contextual background cited in the companion paper."
+  - title: "Sendov conjecture for high degree polynomials"
+    authors: ["J. Dégot"]
+    id: "https://doi.org/10.1090/S0002-9939-2014-11888-0"
+    type: paper
+    location: "Proc. Amer. Math. Soc. 142(4) (2014), 1337-1349 (doi:10.1090/S0002-9939-2014-11888-0)"
+    relationship: background
+    note: "Asymptotic Sendov bound for bounded interior roots at high degree; contextual background cited in the companion paper."
+  - title: "Research Problems in Function Theory (Fiftieth Anniversary Edition)"
+    authors: ["W. K. Hayman", "E. F. Lingham"]
+    id: "https://doi.org/10.1007/978-3-030-25165-9"
+    type: book
+    location: "Problem Books in Mathematics, Springer, Cham, 2019 (doi:10.1007/978-3-030-25165-9; draft arXiv:1809.07200v2, 2018)"
+    relationship: background
+    note: "Fiftieth Anniversary Edition Problem 4.5 and Update 4.5 (draft arXiv:1809.07200v2); contextual background cited in the companion paper."
+  - title: "Sendov's conjecture: a note on a paper of Dégot"
+    authors: ["T. P. Chalebgwa"]
+    id: "https://doi.org/10.1007/s10476-020-0050-x"
+    type: paper
+    location: "Anal. Math. 46(3) (2020), 447-463 (doi:10.1007/s10476-020-0050-x)"
+    relationship: background
+    note: "Quantitative note refining Dégot's high-degree Sendov bound; contextual background cited in the companion paper."
+  - title: "Sendov's conjecture for sufficiently-high-degree polynomials"
+    authors: ["T. Tao"]
+    id: "https://doi.org/10.4310/ACTA.2022.v229.n2.a3"
+    type: paper
+    location: "Acta Math. 229(2) (2022), 347-392 (doi:10.4310/ACTA.2022.v229.n2.a3)"
+    relationship: background
+    note: "Resolution of Sendov's conjecture for all sufficiently large degrees; contextual background cited in the companion paper."
+  - title: "A scalar optimization proof of Sendov's conjecture with reduced computer assistance"
+    authors: ["S. An"]
+    id: "https://arxiv.org/abs/2609.04246v1"
+    type: paper
+    location: "arXiv:2609.04246v1 (2026)"
+    relationship: background
+    note: "Preprint presenting a scalar optimization proof of Sendov's conjecture with reduced computer assistance; contextual background cited in the companion paper."
+  - title: "Higher-derivative conjectures of Sendov"
+    authors: ["M. Ismoilov", "Z. Li", "K. Rakhimov", "C. Tan"]
+    id: "https://arxiv.org/abs/2611.23039"
+    type: paper
+    location: "arXiv:2611.23039v1 (2026)"
+    relationship: background
+    note: "Preprint studying higher-derivative analogues of Sendov's conjecture; contextual background cited in the companion paper."
 
 related_formalizations:
   - id: "https://github.com/leanprover-community/mathlib4/blob/56a005855ea17e0b0958f73ec801ae140b0a1679/Mathlib/Analysis/Complex/Polynomial/GaussLucas.lean"
@@ -189,7 +278,7 @@ related_formalizations:
     note: "Standalone third-party Lean v4.34.0-rc1 formalization by T. Zhang of Borcea's 2-variance inequality d(p, a) <= sigma_2(p). This package does not import it; instead borcea_two_variance_implies_inv_n takes Borcea's inequality as an explicit parameter hBorcea, borcea_two_variance_cannot_exceed_inv_n proves the 2-variance method cannot exceed 1/n for n >= 3, and companion_two_channel_bounds_4_to_20 proves Borcea-independent bounds for 4 <= n <= 20."
 
 status:
-  scope: "Lean 4 + Mathlib formalization across 701 audited public declarations in SendovGap (zero sorry, zero native_decide, standard axioms only), plus kernel-checked definition and non-vacuity sanity suite SendovGap/Sanity.lean. The 46 comparator theorems cover all 29 of 29 numbered claims of the companion paper (all 13 of 13 main results, all 8 of 8 abstract claims, and all 16 of 16 supporting statements, including C24 via Borcea-independent pure-kernel Two-Channel certificates for 4 <= n <= 20; zero claims remain outside Lean, and C28 / borcea_two_variance_implies_inv_n takes Borcea's 2-variance inequality as an explicit hypothesis with zero custom axioms)."
+  scope: "Lean 4 + Mathlib formalization with 701 explicitly queried public declarations in SendovGap/Verify.lean (auto-generated structure projections such as SendovGap.SPoly.den and SendovGap.CutSpec.pCert, along with the separate 90-theorem kernel-checked SendovGap/Sanity.lean suite, lie outside that 701-declaration query roster; zero sorry in Solution.lean and the audited SendovGap implementation declarations outside the 46 intentional Challenge.lean specification placeholders, zero native_decide, standard axioms only). comparator.json selects 46 theorem targets and 0 definition targets against Challenge.lean (the 26 shared specification definitions in Challenge.lean and SendovGap/Defs.lean are covered separately by local specification checks and SendovGap/Sanity.lean), covering all 29 of 29 numbered claims of the companion paper (10 of 10 main results, 7 tracked abstract claims — with Miller's 2005 external boundary expansion supplying the sharp upper endpoint 1/3 for c_4 alongside Lean's finite rational upper bound 3077500/8630697 — and 19 of 19 supporting statements including derived corollaries C04-C06 and C24 via Borcea-independent pure-kernel Two-Channel certificates for 4 <= n <= 20; zero compute barriers remain outside Lean, and C28 / borcea_two_variance_implies_inv_n takes Borcea's 2-variance inequality as an explicit hypothesis with zero custom axioms)."
   sorry_count: 0
   sorry_in_definitions: 0
   axioms: ["propext", "Quot.sound", "Classical.choice"]
@@ -199,23 +288,23 @@ automation:
     - method: agent
       models: []
       framework: "AI systems"
-      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, Verify.lean) and Palomar Comparator; individual AI model versions and session logs are unrecorded in this archive."
+      tool_setup: "Human-directed automated research and Lean 4 formalization workflow using AI systems paired with the Lean 4 kernel (lake build, SendovGap/Verify.lean, SendovGap/Sanity.lean) and local specification-comparison checks; recorded audit model identities, prompt transcripts, and session logs are omitted from the public export (tracked in internal repository metadata only)."
       cost:
         wall_time: "not tracked"
         spend_usd: "not tracked"
         hardware: "local machine"
-      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical verification was performed by the Lean 4 kernel and Palomar Comparator."
+      prompting_notes: "The human author selected the problem scope, built and operated the automated workflow, and curated the published repository; automated AI systems carried out mathematical discovery, proof drafting, Lean 4 formalization, and statement-fidelity checks, while mechanical kernel verification was performed locally via lake build, SendovGap/Verify.lean, and SendovGap/Sanity.lean (independent Palomar Comparator replay is pending submission)."
   spend_usd: "not tracked"
-  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build and Verify.lean axiom checks) and Palomar Comparator performed mechanical proof checking. Specific AI model names, versions, and prompt transcripts are unrecorded in this repository (models: []). No human mathematician has yet refereed the proof."
+  notes: "Generated and checked by AI systems. Role split: the human author defined the problem scope, operated the automated workflow, and curated the release without manually authoring or refereeing the proofs; automated AI systems handled mathematical discovery, Lean 4 formalization, and statement-fidelity checks, while the Lean 4 kernel (lake build, SendovGap/Verify.lean, and SendovGap/Sanity.lean) performed local mechanical proof checking (independent Palomar Comparator replay is pending submission). Recorded audit model identities, prompt transcripts, and session logs are omitted from the public export (tracked in internal repository metadata only). No human mathematician has yet refereed the proof."
 
 fidelity:
-  divergences: "None on the 46 compared theorems (which cover all 29 of 29 numbered claims of the companion paper — 13 of 13 main results, 8 of 8 abstract claims, and 16 of 16 supporting statements — with zero claims outside Lean; C28 / borcea_two_variance_implies_inv_n takes Borcea's 2-variance inequality as an explicit parameter hBorcea with zero custom axioms, documented in SendovGap/BARRIERS.md)."
+  divergences: "None on the 46 compared theorems (which cover all 29 of 29 numbered claims of the companion paper — 10 of 10 main results, 7 tracked abstract claims, and 19 of 19 supporting statements including derived corollaries C04-C06 — with zero compute barriers outside Lean; for the quartic interval [31/100, 1/3] stated in the abstract, Lean proves c_4 >= 31/100 and c_4 <= 3077500/8630697 while the sharper upper endpoint 1/3 comes from Miller's 2005 external boundary expansion, and C28 / borcea_two_variance_implies_inv_n takes Borcea's 2-variance inequality as an explicit parameter hBorcea with zero custom axioms, both documented in SendovGap/BARRIERS.md)."
 
 review:
   status: agent-reviewed
   reviewers:
     - "AI systems (automated statement-fidelity assessment)"
-  notes: "Audited via SendovGap/Verify.lean (701/701 public declarations across 18 receipt-tracked source files / 20 total .lean files, 26,815 lines, zero sorry, zero native_decide, standard axioms only) and SendovGap/Sanity.lean (90 public tests); 46 target theorems are specified in Challenge.lean / comparator.json. The pinned shipped reader copies SendovGap/receipt.json (status PASS) and SendovGap/fidelity.json expose sources_sha256 ddfb43a8c3d93bddce97d7bb2e64da6c649ff16ca1280805ca8c2d4f801fbe57 and axioms_stdout_sha256 8115e6e99012fc1ef60e077e1bcedc028adb8ec7a334a5e8e61d7a4669251df0 (reader-copy file hashes pinned in READER_CHECKSUMS.json). Historical pre-rebind / pre-export audit digests — full-kernel-build base_sources_sha256 2b03b932d5e07106b261335e6c5ffe386485585fc925abd2faef6a3152c89a73 (prior to the docstring-only rebind to ddfb43a8...) and historical audit packet_sha256 70cfec6ea723c71dcdd3dd63e3d060953d7d04d3aed6eac45e796de9328b6d6a — are not exposed in the sanitized standalone reader copies and are archived with the original records at https://mathdiscoveries.org/results/sendov-critical-gap. Palomar submission has not yet occurred. An automated statement-fidelity assessment mapped the 46 formal Lean theorem statements against their informal mathematical statements; the pinned SendovGap/fidelity.json records the claim-mapping ledger, non-vacuity witness references, domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from the public export). No human mathematician has yet refereed the proof."
+  notes: "Audited locally via SendovGap/Verify.lean (701 explicitly queried public declarations across 15 implementation modules / 18 receipt-tracked source files / 20 total .lean files; auto-generated structure projections such as SendovGap.SPoly.den and SendovGap.CutSpec.pCert, along with SendovGap/Sanity.lean, lie outside this 701-declaration query roster; zero sorry in Solution.lean and the audited SendovGap implementation declarations outside the 46 intentional Challenge.lean specification placeholders, zero native_decide, standard axioms only) and separately via SendovGap/Sanity.lean (90 public tests); comparator.json selects 46 theorem targets and 0 definition targets against Challenge.lean (the 26 shared specification definitions in Challenge.lean and SendovGap/Defs.lean are covered separately by local specification checks and SendovGap/Sanity.lean). Current source, axiom, and statement digests are recorded in SendovGap/receipt.json (status PASS) and SendovGap/fidelity.json (with reader-copy file hashes pinned in READER_CHECKSUMS.json in standalone Palomar exports; archived historical audit records live at https://mathdiscoveries.org/results/sendov-critical-gap). Independent mechanical replay in the Palomar submission pipeline has not yet occurred. An automated statement-fidelity assessment mapped the 46 formal Lean theorem statements against their informal mathematical statements; SendovGap/fidelity.json records the claim-mapping ledger, hypothesis-satisfiability witness references, and domain/quantifier signoffs (internal auditor session entries and raw verdicts are omitted from standalone public exports). No human mathematician has yet refereed the proof."
 
 alignment:
   namespace: "SendovGap"
@@ -285,7 +374,7 @@ alignment:
     - name: "polar_channel_P_R"
       informal: "R-scaled Polar channel inequality: for m >= 1, 0 < a < 1, R > 0, and unit-disk roots with all critical points at distance >= R from a, 1 <= integral_0^1 P_R(t, xt)^{m/2} dt."
     - name: "origin_channel_exact"
-      informal: "R-scaled Origin channel exact inequality for all m >= 2 (n = m + 1 >= 3) and 0 < a < R <= 1."
+      informal: "R-scaled Origin channel exact inequality: for m >= 2 (n = m + 1 >= 3), 0 < a < R <= 1, complex polynomial p = (X - a) * prod_{k=1}^m (X - z_k) with p' = (m + 1) * prod_{j=1}^m (X - w_j), all m roots z_k in the closed unit disk (||z_k|| <= 1), and all critical points w_j at distance >= R from a, the exact scaled origin integral inequality holds."
     - name: "origin_channel_tangent_elim"
       informal: "Exact tangent elimination bound P * sqrt((A - B*xt)^2 + (B*yt)^2) + cJ * (1 - P^2) <= (A - B) + A*B*(1 - xt)/(A - B) for real parameters A, B, xt, yt, P, cJ satisfying xt^2 + yt^2 <= 1, 0 <= P <= 1, A >= 0, B >= 0, A - B > 0, cJ >= 0, and the separate hypothesis 2*cJ <= A - B (not implied by the Origin channel parameters alone)."
     - name: "cohn_SC2_general"
@@ -299,7 +388,7 @@ alignment:
     - name: "schurCohn_step_open_disk"
       informal: "Pure-kernel Marden-Schur-Cohn open-unit-disk degree-reduction step."
     - name: "xiOrig_lt_xiPol_iff"
-      informal: "Exact Two-Channel boundary feasibility characterization for all n >= 3: xi_orig(n, c) < xi_pol(n, c) iff twoChannelBdryThreshold(n) < c."
+      informal: "Strict first-order two-channel boundary slope ordering for all n >= 3: xi_orig(n, c) < xi_pol(n, c) iff twoChannelBdryThreshold(n) < c (distinct from constructive scalar-relaxation feasibility in two_channel_boundary_feasible, which holds for n >= 4 and twoChannelBdryThreshold(n) < c <= 1)."
     - name: "borcea_two_variance_implies_inv_n"
       informal: "Conditional deduction (explicit Borcea 2-variance hypothesis, zero custom axioms) of IsValidSendovGapConst n (1/n) for all n >= 2."
     - name: "isValidSendovGapConst_iff_le_sendovGapConst"

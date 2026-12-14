@@ -26,19 +26,23 @@ public import SendovGap.CompanionTwoChannel
 
 Pure-kernel Lean 4 (`v4.35.0`) formalization of quantitative Sendov critical-gap
 constants `c_n` (`sendov-critical-gap`), covering 29 of 29 paper claims (`100%`,
-46 Palomar-compared theorems, `0 sorry`, `0 native_decide`, standard 3 axioms only):
+46 theorems selected in `comparator.json` for Palomar comparison — completed local
+verification is recorded in `SendovGap/receipt.json` while independent Palomar
+Comparator replay is pending submission; `0 sorry` in `Solution.lean` and the
+audited `SendovGap` library declarations outside the `46` intentional `Challenge.lean`
+specification placeholders, `0 native_decide`, standard 3 axioms only):
 
 - `SendovGap.Basic`: Unit-disk polynomial framework (`HasUnitDiskRoots`,
   `SatisfiesSendovGap`, `IsValidSendovGapConst`), Gauss–Lucas, universal Cohn `SC2`
-  identity (`cohn_SC2_general`), `R`-scaled Polar and Origin channels, Borcea
+  inequality (`cohn_SC2_general`), `R`-scaled Polar and Origin channels, Borcea
   2-variance deduction of `c_n ≥ 1 / n` (explicit hypothesis, zero custom axioms),
   and zero-GCD integer Bernstein positivity engine.
 - `SendovGap.QuarticCert`: Zero-GCD scaled-integer polynomial engine (`SPoly`) and
   all `12` pure-kernel `decide` certificates (`384` Bernstein checks) for `c_4 ≥ 31 / 100`.
 - `SendovGap.CubicAndQuartic`: Self-contained complex cubic exact theorem `c_3 = 1 / 3`
   with rational sharpness family (Theorem 1.1), computer-free complex quartic SOS
-  `c_4 ≥ 1 / 6` (Theorem 1.2), division-free `Golden-Quartic` Schur–Cohn identity,
-  and unconditional complex quartic lower bound `c_4 ≥ 31 / 100` (Theorem 1.3).
+  `c_4 ≥ 1 / 6` (Theorem 1.2), division-free `Golden-Quartic` Schur–Cohn inequality
+  (`quartic_golden_identity`), and unconditional complex quartic lower bound `c_4 ≥ 31 / 100` (Theorem 1.3).
 - `SendovGap.MillerCert`: Zero-GCD Bareiss-scaled real-integer (`List ℤ`) and
   Gaussian-integer (`List (ℤ × ℤ)`) Marden–Schur–Cohn witness checkers and pure-kernel
   `decide` certificates for all `11` exact `ℚ[i]` adversarial witnesses (Theorems 1.4–1.7).
@@ -48,16 +52,21 @@ constants `c_n` (`sendov-critical-gap`), covering 29 of 29 paper claims (`100%`,
   unconditional refutations of universal `c_n ≥ 1 / 3` and Miller's 2004 conjecture
   `c_n ≥ 3 / 10`, two-sided quartic sandwich `31 / 100 ≤ c_4 ≤ 3077500 / 8630697`, and
   combined separation `c_30 ≤ 7600 / 26477 < 3 / 10 < 31 / 100 ≤ c_4`.
-- `SendovGap.BoundaryAndWindows`: All-`n` Two-Channel boundary ceiling `< 3 / (2n)`
-  (Theorem 1.8), universal redundancy of scalar Gauss–Lucas behind Polar (Theorem 1.9),
-  universal `SC2` single-cluster boundary limit `1 / 3` (Theorem 1.10 & Corollary 4.3), all-`n`
-  doubled `[0, 1 / n]` and logarithmic `[0, ⌊log₃(n / 2)⌋ / (2n)]` center windows
-  (Theorems 1.12–1.13), and exact `1 / n` cap of Borcea 2-variance (Theorem 1.11).
+- `SendovGap.BoundaryAndWindows`: Two-Channel boundary threshold `< 3 / (2n)` for `n ≥ 3`
+  (Theorem 1.8 / `thm:twoch`) and strict first-order slope ordering `xiOrig_lt_xiPol_iff`
+  for `n ≥ 3` (Proposition `prop:slopes` / `C25`), redundancy of scalar Gauss–Lucas behind
+  Polar for `m ≥ 1` (`n = m + 1 ≥ 2`), `0 < a < 1`, `R > 0`, `-1 ≤ xt`, and `-1 ≤ xtGL a R`
+  (Theorem 1.9), `SC2`
+  single-cluster boundary limit `1 / 3` for `n ≥ 4` (Theorem 1.10 & Corollary 4.3), doubled
+  `[0, 1 / n]` center window for `n ≥ 2` (Theorem 1.12), logarithmic
+  `[0, ⌊log₃(n / 2)⌋ / (2n)]` center window for `n ≥ 6` (Theorem 1.13), and exact `1 / n`
+  cap of Borcea 2-variance for `n ≥ 3` (Theorem 1.11).
 - `SendovGap.Supporting`: Pure-kernel formalizations closing the remaining written
   supporting propositions (`C14` admissible-constant `EReal` characterization, `C22`
-  degree-4 scalar polar sharpness at `1 / 6`, `C26` all-degree two-channel boundary
-  feasibility, `C29` quarter-window bound `1 - 1 / (3 n)`, plus unconditional
-  all-degree admissibility at `c = -2 n`).
+  degree-4 scalar polar sharpness at `1 / 6`, `C26` one-way constructive boundary feasibility
+  of the scalar two-channel relaxation setting `|Jt| = |μ| = 1` for `n ≥ 4` and
+  `twoChannelBdryThreshold n < c ≤ 1`, `C29` quarter-window bound `1 - 1 / (3 n)`, plus
+  unconditional all-degree admissibility at `c = -2 n`).
 - `SendovGap.PackedHorner`: Pure-kernel Kronecker polynomial-identity engine
   (`poly_eq_of_eval_big`, `polyNorm1` algebra) and balanced-base homogeneous Horner
   positivity engine (`goodBox`, `checkBoxesCover`, `checkBoxesCover_sound`).
