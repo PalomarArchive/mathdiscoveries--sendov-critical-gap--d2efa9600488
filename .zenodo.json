@@ -111,11 +111,6 @@
       "resource_type": "publication-section"
     },
     {
-      "identifier": "https://doi.org/10.5281/zenodo.24793723",
-      "relation": "references",
-      "resource_type": "publication-preprint"
-    },
-    {
       "identifier": "https://doi.org/10.2996/kmj/1138846519",
       "relation": "references",
       "resource_type": "publication-article"

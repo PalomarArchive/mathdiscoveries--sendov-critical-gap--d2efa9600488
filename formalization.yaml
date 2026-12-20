@@ -204,7 +204,7 @@ sources:
     relationship: background
     note: "Crossref metadata and free Springer preview pp. 83-84 inspected; full chapter pp. 85-93 paywalled and unread. Identified historical source, cited indirectly via Miller (2004, arXiv:math/0312130, p. 1), for the sharp origin radius r_n(0) = n^{-1/(n-1)} remarked in the companion paper; SendovGap does not formalize this sharp origin bound (satisfiesSendovGap_zero proves only d(p, 0) <= 1 directly via gauss_lucas_unit_disk)."
   - title: "On the Sendov conjecture for polynomials with at most six distinct roots"
-    authors: ["J. Borcea"]
+    authors: ["Iulius Borcea"]
     id: "https://doi.org/10.1006/jmaa.1996.0198"
     type: paper
     location: "J. Math. Anal. Appl. 200(1) (1996), 182-206 (doi:10.1006/jmaa.1996.0198)"
